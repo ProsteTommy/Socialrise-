@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialRise | Next-Gen Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #a855f7;
+            --secondary: #6366f1;
+            --bg-dark: #070707;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-main: #ffffff;
+            --text-dim: #a1a1aa;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --glow: 0 0 20px rgba(168, 85, 247, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Pozadí s efektem */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.15), transparent 80%);
+            z-index: -1;
+        }
+
+        /* Navigace */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(7, 7, 7, 0.85);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--text-main);
+            text-shadow: var(--glow);
+        }
+
+        /* Sekce - Přepínání */
+        .page {
+            display: none;
+            padding: 120px 8% 60px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero text */
+        .hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Mřížka produktů */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .card:hover img {
+            transform: scale(1.02);
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 14px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            box-shadow: var(--glow);
+            filter: brightness(1.1);
+        }
+
+        /* Stránka O Nás */
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <div class="logo" onclick="showPage('home')">SOCIALRISE</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')" id="nav-home">Domů</a></li>
+            <li><a onclick="showPage('catalog')" id="nav-catalog">Katalog</a></li>
+            <li><a onclick="showPage('about')" id="nav-about">O nás</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>Posuň svůj <span>Social Game</span> na nový level</h1>
+            <p>Jsme jedničky v doručování followers a engagementu. Bezpečně, anonymně a do pár minut.</p>
+            <br><br>
+            <button class="btn" style="max-width: 250px;" onclick="showPage('catalog')">Prozkoumat balíčky</button>
+        </div>
+    </section>
+
+    <section id="catalog" class="page">
+        <div class="hero">
+            <h2>Naše <span>Balíčky</span></h2>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <img src="image_f7771d.jpg" alt="100 Followers">
+                <h3>Starter Pack</h3>
+                <p style="color: var(--text-dim);">Ideální pro začínající tvůrce.</p>
+                <span class="price-tag">49 Kč</span>
+                <button class="btn" onclick="buyProduct('Starter Pack')">Koupit hned</button>
+            </div>
+            <div class="card">
+                <img src="image_f7773b.jpg" alt="250 Followers">
+                <h3>Growth Pack</h3>
+                <p style="color: var(--text-dim);">Získejte pozornost, kterou si zasloužíte.</p>
+                <span class="price-tag">99 Kč</span>
+                <button class="btn">Koupit hned</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="page">
+        <div class="hero">
+            <h2>Kdo jsme <span>My?</span></h2>
+        </div>
+        <div class="about-content">
+            <p>SocialRise vznikl s vizí pomáhat lidem vyniknout v digitálním světě. Na trhu jsme už od roku 2022 a obsloužili jsme tisíce spokojených zákazníků.</p>
+            <br>
+            <p>Naše systémy jsou plně automatizované, takže vaše objednávka začne hned po zaplacení.</p>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 SOCIALRISE STORE • Created with Speed & Style
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Skryje všechny stránky
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Odstraní aktivní styl z linků
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => link.classList.remove('active'));
+
+            // Zobrazí vybranou stránku
+            document.getElementById(pageId).classList.add('active');
+            
+            // Přidá aktivní styl správnému tlačítku
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // Scroll nahoru
+            window.scrollTo(0, 0);
+        }
+    </script>
+
+</body>
+</html>
